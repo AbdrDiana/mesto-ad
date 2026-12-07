@@ -1,7 +1,11 @@
+
 const handleEscUp = (evt) => {
   if (evt.key === 'Escape') {
     const activePopup = document.querySelector('.popup_is-opened');
-    if (activePopup) closeModalWindow(activePopup);
+
+    if (activePopup) {
+      closeModalWindow(activePopup);
+    }
   }
 };
 
@@ -11,7 +15,10 @@ export const openModalWindow = (modalWindow) => {
 };
 
 export const closeModalWindow = (modalWindow) => {
-  if (!modalWindow) return;
+  if (!modalWindow) {
+    return;
+  }
+
   modalWindow.classList.remove('popup_is-opened');
   modalWindow.dispatchEvent(new Event('modal:close'));
   document.removeEventListener('keyup', handleEscUp);
@@ -19,8 +26,14 @@ export const closeModalWindow = (modalWindow) => {
 
 export const setCloseModalWindowEventListeners = (modalWindow) => {
   const closeButton = modalWindow.querySelector('.popup__close');
-  closeButton.addEventListener('click', () => closeModalWindow(modalWindow));
+
+  closeButton.addEventListener('click', () => {
+    closeModalWindow(modalWindow);
+  });
+
   modalWindow.addEventListener('mousedown', (evt) => {
-    if (evt.target === modalWindow) closeModalWindow(modalWindow);
+    if (evt.target === modalWindow) {
+      closeModalWindow(modalWindow);
+    }
   });
 };

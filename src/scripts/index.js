@@ -1,7 +1,23 @@
-import { initialCards } from './cards.js';
-import { createCardElement, deleteCard, likeCard } from './components/card.js';
-import { openModalWindow, closeModalWindow, setCloseModalWindowEventListeners } from './components/modal.js';
-import { enableValidation, clearValidation } from './components/validation.js';
+import { 
+  initialCards 
+} from './cards.js';
+
+import { 
+  createCardElement, 
+  deleteCard, 
+  likeCard
+} from './components/card.js';
+
+import { 
+  openModalWindow, 
+  closeModalWindow, 
+  setCloseModalWindowEventListeners 
+} from './components/modal.js';
+
+import { 
+  enableValidation, 
+  clearValidation 
+} from './components/validation.js';
 
 const validationSettings = {
   formSelector: '.popup__form',
@@ -54,16 +70,12 @@ const handleCardFormSubmit = (evt) => {
     { name: cardNameInput.value, link: cardLinkInput.value },
     { onPreviewPicture: handlePreviewPicture, onLikeIcon: likeCard, onDeleteCard: deleteCard },
   ));
-  cardForm.reset();
-  clearValidation(cardForm, validationSettings);
   closeModalWindow(cardPopup);
 };
 
 const handleAvatarFormSubmit = (evt) => {
   evt.preventDefault();
   profileAvatar.style.backgroundImage = `url('${avatarInput.value}')`;
-  avatarForm.reset();
-  clearValidation(avatarForm, validationSettings);
   closeModalWindow(avatarPopup);
 };
 
